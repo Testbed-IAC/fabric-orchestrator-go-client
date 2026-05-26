@@ -12,8 +12,8 @@ Contact: kthare10@unc.edu
 package openapi
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -22,8 +22,8 @@ var _ MappedNullable = &SlicesPost{}
 
 // SlicesPost struct for SlicesPost
 type SlicesPost struct {
-	GraphModel string `json:"graph_model"`
-	SshKeys []string `json:"ssh_keys"`
+	GraphModel string   `json:"graph_model"`
+	SshKeys    []string `json:"ssh_keys"`
 }
 
 type _SlicesPost SlicesPost
@@ -96,7 +96,7 @@ func (o *SlicesPost) SetSshKeys(v []string) {
 }
 
 func (o SlicesPost) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -124,10 +124,10 @@ func (o *SlicesPost) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -183,5 +183,3 @@ func (v *NullableSlicesPost) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -20,10 +20,10 @@ var _ MappedNullable = &Poa{}
 
 // Poa struct for Poa
 type Poa struct {
-	Size *int32 `json:"size,omitempty"`
-	Status *int32 `json:"status,omitempty"`
-	Type *string `json:"type,omitempty"`
-	Data []PoaData `json:"data,omitempty"`
+	Size   *int32    `json:"size,omitempty"`
+	Status *int32    `json:"status,omitempty"`
+	Type   *string   `json:"type,omitempty"`
+	Data   []PoaData `json:"data,omitempty"`
 }
 
 // NewPoa instantiates a new Poa object
@@ -180,7 +180,7 @@ func (o *Poa) SetData(v []PoaData) {
 }
 
 func (o Poa) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -239,5 +239,3 @@ func (v *NullablePoa) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

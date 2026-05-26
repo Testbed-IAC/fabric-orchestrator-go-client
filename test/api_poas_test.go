@@ -11,10 +11,10 @@ package openapi
 
 import (
 	"context"
+	openapiclient "github.com/Testbed-IAC/fabric-orchestrator-go-client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/CSC478-WCU/fabric-orchestrator-go-client"
 )
 
 func Test_openapi_PoasAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_openapi_PoasAPIService(t *testing.T) {
 
 	t.Run("Test PoasAPIService PoasCreateSliverIdPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		var sliverId string
 
@@ -38,7 +38,7 @@ func Test_openapi_PoasAPIService(t *testing.T) {
 
 	t.Run("Test PoasAPIService PoasGet", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.PoasAPI.PoasGet(context.Background()).Execute()
 
@@ -50,7 +50,7 @@ func Test_openapi_PoasAPIService(t *testing.T) {
 
 	t.Run("Test PoasAPIService PoasPoaIdGet", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		var poaId string
 

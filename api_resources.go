@@ -19,20 +19,19 @@ import (
 	"net/url"
 )
 
-
 // ResourcesAPIService ResourcesAPI service
 type ResourcesAPIService service
 
 type ApiPortalresourcesGetRequest struct {
-	ctx context.Context
-	ApiService *ResourcesAPIService
-	graphFormat *string
-	level *int32
+	ctx          context.Context
+	ApiService   *ResourcesAPIService
+	graphFormat  *string
+	level        *int32
 	forceRefresh *bool
-	startDate *string
-	endDate *string
-	includes *string
-	excludes *string
+	startDate    *string
+	endDate      *string
+	includes     *string
+	excludes     *string
 }
 
 // graph format
@@ -86,24 +85,25 @@ PortalresourcesGet Retrieve a listing and description of available resources for
 
 Retrieve a listing and description of available resources for portal
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPortalresourcesGetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiPortalresourcesGetRequest
 */
 func (a *ResourcesAPIService) PortalresourcesGet(ctx context.Context) ApiPortalresourcesGetRequest {
 	return ApiPortalresourcesGetRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Resources
+//
+//	@return Resources
 func (a *ResourcesAPIService) PortalresourcesGetExecute(r ApiPortalresourcesGetRequest) (*Resources, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Resources
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Resources
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ResourcesAPIService.PortalresourcesGet")
@@ -191,8 +191,8 @@ func (a *ResourcesAPIService) PortalresourcesGetExecute(r ApiPortalresourcesGetR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -202,8 +202,8 @@ func (a *ResourcesAPIService) PortalresourcesGetExecute(r ApiPortalresourcesGetR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -213,8 +213,8 @@ func (a *ResourcesAPIService) PortalresourcesGetExecute(r ApiPortalresourcesGetR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -224,8 +224,8 @@ func (a *ResourcesAPIService) PortalresourcesGetExecute(r ApiPortalresourcesGetR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -235,8 +235,8 @@ func (a *ResourcesAPIService) PortalresourcesGetExecute(r ApiPortalresourcesGetR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -254,14 +254,14 @@ func (a *ResourcesAPIService) PortalresourcesGetExecute(r ApiPortalresourcesGetR
 }
 
 type ApiResourcesGetRequest struct {
-	ctx context.Context
-	ApiService *ResourcesAPIService
-	level *int32
+	ctx          context.Context
+	ApiService   *ResourcesAPIService
+	level        *int32
 	forceRefresh *bool
-	startDate *string
-	endDate *string
-	includes *string
-	excludes *string
+	startDate    *string
+	endDate      *string
+	includes     *string
+	excludes     *string
 }
 
 // Level of details
@@ -309,24 +309,25 @@ ResourcesGet Retrieve a listing and description of available resources. By defau
 
 Retrieve a listing and description of available resources. By default, a cached available resource information is returned. User can force to request the current available resources.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiResourcesGetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiResourcesGetRequest
 */
 func (a *ResourcesAPIService) ResourcesGet(ctx context.Context) ApiResourcesGetRequest {
 	return ApiResourcesGetRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Resources
+//
+//	@return Resources
 func (a *ResourcesAPIService) ResourcesGetExecute(r ApiResourcesGetRequest) (*Resources, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Resources
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Resources
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ResourcesAPIService.ResourcesGet")
@@ -406,8 +407,8 @@ func (a *ResourcesAPIService) ResourcesGetExecute(r ApiResourcesGetRequest) (*Re
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -417,8 +418,8 @@ func (a *ResourcesAPIService) ResourcesGetExecute(r ApiResourcesGetRequest) (*Re
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -428,8 +429,8 @@ func (a *ResourcesAPIService) ResourcesGetExecute(r ApiResourcesGetRequest) (*Re
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -439,8 +440,8 @@ func (a *ResourcesAPIService) ResourcesGetExecute(r ApiResourcesGetRequest) (*Re
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -450,8 +451,8 @@ func (a *ResourcesAPIService) ResourcesGetExecute(r ApiResourcesGetRequest) (*Re
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

@@ -11,10 +11,10 @@ package openapi
 
 import (
 	"context"
+	openapiclient "github.com/Testbed-IAC/fabric-orchestrator-go-client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/CSC478-WCU/fabric-orchestrator-go-client"
 )
 
 func Test_openapi_ResourcesAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_openapi_ResourcesAPIService(t *testing.T) {
 
 	t.Run("Test ResourcesAPIService PortalresourcesGet", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.ResourcesAPI.PortalresourcesGet(context.Background()).Execute()
 
@@ -36,7 +36,7 @@ func Test_openapi_ResourcesAPIService(t *testing.T) {
 
 	t.Run("Test ResourcesAPIService ResourcesGet", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.ResourcesAPI.ResourcesGet(context.Background()).Execute()
 

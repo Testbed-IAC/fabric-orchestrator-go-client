@@ -22,7 +22,7 @@ go get golang.org/x/net/context
 Put the package under your project folder and add the following in import:
 
 ```go
-import openapi "github.com/CSC478-WCU/fabric-orchestrator-go-client"
+import openapi "github.com/Testbed-IAC/fabric-orchestrator-go-client"
 ```
 
 To use a proxy, set the environment variable `HTTP_PROXY`:

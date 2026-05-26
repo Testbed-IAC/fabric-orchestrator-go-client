@@ -26,7 +26,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/CSC478-WCU/fabric-orchestrator-go-client"
+	openapiclient "github.com/Testbed-IAC/fabric-orchestrator-go-client"
 )
 
 func main() {
@@ -104,7 +104,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/CSC478-WCU/fabric-orchestrator-go-client"
+	openapiclient "github.com/Testbed-IAC/fabric-orchestrator-go-client"
 )
 
 func main() {

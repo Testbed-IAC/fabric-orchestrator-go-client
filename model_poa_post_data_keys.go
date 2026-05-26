@@ -12,8 +12,8 @@ Contact: kthare10@unc.edu
 package openapi
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -22,7 +22,7 @@ var _ MappedNullable = &PoaPostDataKeys{}
 
 // PoaPostDataKeys struct for PoaPostDataKeys
 type PoaPostDataKeys struct {
-	Key string `json:"key"`
+	Key     string `json:"key"`
 	Comment string `json:"comment"`
 }
 
@@ -96,7 +96,7 @@ func (o *PoaPostDataKeys) SetComment(v string) {
 }
 
 func (o PoaPostDataKeys) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -124,10 +124,10 @@ func (o *PoaPostDataKeys) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -183,5 +183,3 @@ func (v *NullablePoaPostDataKeys) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

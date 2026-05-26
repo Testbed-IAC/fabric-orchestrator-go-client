@@ -13,7 +13,7 @@ import (
 	"context"
 	"testing"
 
-	openapiclient "github.com/CSC478-WCU/fabric-orchestrator-go-client"
+	openapiclient "github.com/Testbed-IAC/fabric-orchestrator-go-client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -25,7 +25,7 @@ func Test_openapi_MetricsAPIService(t *testing.T) {
 
 	t.Run("Test MetricsAPIService MetricsOverviewGet", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.MetricsAPI.MetricsOverviewGet(context.Background()).Execute()
 

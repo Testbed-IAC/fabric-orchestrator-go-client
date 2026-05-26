@@ -20,13 +20,13 @@ var _ MappedNullable = &Slivers{}
 
 // Slivers struct for Slivers
 type Slivers struct {
-	Limit *int32 `json:"limit,omitempty"`
-	Offset *int32 `json:"offset,omitempty"`
-	Size *int32 `json:"size,omitempty"`
-	Status *int32 `json:"status,omitempty"`
-	Total *int32 `json:"total,omitempty"`
-	Type *string `json:"type,omitempty"`
-	Data []Sliver `json:"data,omitempty"`
+	Limit  *int32   `json:"limit,omitempty"`
+	Offset *int32   `json:"offset,omitempty"`
+	Size   *int32   `json:"size,omitempty"`
+	Status *int32   `json:"status,omitempty"`
+	Total  *int32   `json:"total,omitempty"`
+	Type   *string  `json:"type,omitempty"`
+	Data   []Sliver `json:"data,omitempty"`
 }
 
 // NewSlivers instantiates a new Slivers object
@@ -275,7 +275,7 @@ func (o *Slivers) SetData(v []Sliver) {
 }
 
 func (o Slivers) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -343,5 +343,3 @@ func (v *NullableSlivers) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

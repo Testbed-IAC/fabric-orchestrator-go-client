@@ -17,20 +17,19 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // SlicesAPIService SlicesAPI service
 type SlicesAPIService service
 
 type ApiSlicesCreatePostRequest struct {
-	ctx context.Context
-	ApiService *SlicesAPIService
-	name *string
-	sshKey *string
-	body *string
+	ctx          context.Context
+	ApiService   *SlicesAPIService
+	name         *string
+	sshKey       *string
+	body         *string
 	leaseEndTime *string
 }
 
@@ -64,27 +63,27 @@ func (r ApiSlicesCreatePostRequest) Execute() (*Slivers, *http.Response, error) 
 /*
 SlicesCreatePost Create slice
 
-Request to create slice as described in the request. Request would be a graph ML describing the requested resources. Resources may be requested to be created now or in future. On success, one or more slivers are allocated, containing resources satisfying the request, and assigned to the given slice. This API returns list and description of the resources reserved for the slice in the form of Graph ML. Orchestrator would also trigger provisioning of these resources asynchronously on the appropriate sites either now or in the future as requested. Experimenter can invoke get slice API to get the latest state of the requested resources. 
+Request to create slice as described in the request. Request would be a graph ML describing the requested resources. Resources may be requested to be created now or in future. On success, one or more slivers are allocated, containing resources satisfying the request, and assigned to the given slice. This API returns list and description of the resources reserved for the slice in the form of Graph ML. Orchestrator would also trigger provisioning of these resources asynchronously on the appropriate sites either now or in the future as requested. Experimenter can invoke get slice API to get the latest state of the requested resources.
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiSlicesCreatePostRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiSlicesCreatePostRequest
 */
 func (a *SlicesAPIService) SlicesCreatePost(ctx context.Context) ApiSlicesCreatePostRequest {
 	return ApiSlicesCreatePostRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Slivers
+//
+//	@return Slivers
 func (a *SlicesAPIService) SlicesCreatePostExecute(r ApiSlicesCreatePostRequest) (*Slivers, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Slivers
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Slivers
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SlicesAPIService.SlicesCreatePost")
@@ -163,8 +162,8 @@ func (a *SlicesAPIService) SlicesCreatePostExecute(r ApiSlicesCreatePostRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -174,8 +173,8 @@ func (a *SlicesAPIService) SlicesCreatePostExecute(r ApiSlicesCreatePostRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -185,8 +184,8 @@ func (a *SlicesAPIService) SlicesCreatePostExecute(r ApiSlicesCreatePostRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -196,8 +195,8 @@ func (a *SlicesAPIService) SlicesCreatePostExecute(r ApiSlicesCreatePostRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -207,8 +206,8 @@ func (a *SlicesAPIService) SlicesCreatePostExecute(r ApiSlicesCreatePostRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -226,13 +225,13 @@ func (a *SlicesAPIService) SlicesCreatePostExecute(r ApiSlicesCreatePostRequest)
 }
 
 type ApiSlicesCreatesPostRequest struct {
-	ctx context.Context
-	ApiService *SlicesAPIService
-	name *string
-	slicesPost *SlicesPost
-	lifetime *int32
+	ctx            context.Context
+	ApiService     *SlicesAPIService
+	name           *string
+	slicesPost     *SlicesPost
+	lifetime       *int32
 	leaseStartTime *string
-	leaseEndTime *string
+	leaseEndTime   *string
 }
 
 // Slice Name
@@ -272,27 +271,27 @@ func (r ApiSlicesCreatesPostRequest) Execute() (*Slivers, *http.Response, error)
 /*
 SlicesCreatesPost Create slice
 
-Request to create slice as described in the request. Request would be a graph ML describing the requested resources. Resources may be requested to be created now or in future. On success, one or more slivers are allocated, containing resources satisfying the request, and assigned to the given slice. This API returns list and description of the resources reserved for the slice in the form of Graph ML. Orchestrator would also trigger provisioning of these resources asynchronously on the appropriate sites either now or in the future as requested. Experimenter can invoke get slice API to get the latest state of the requested resources. 
+Request to create slice as described in the request. Request would be a graph ML describing the requested resources. Resources may be requested to be created now or in future. On success, one or more slivers are allocated, containing resources satisfying the request, and assigned to the given slice. This API returns list and description of the resources reserved for the slice in the form of Graph ML. Orchestrator would also trigger provisioning of these resources asynchronously on the appropriate sites either now or in the future as requested. Experimenter can invoke get slice API to get the latest state of the requested resources.
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiSlicesCreatesPostRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiSlicesCreatesPostRequest
 */
 func (a *SlicesAPIService) SlicesCreatesPost(ctx context.Context) ApiSlicesCreatesPostRequest {
 	return ApiSlicesCreatesPostRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Slivers
+//
+//	@return Slivers
 func (a *SlicesAPIService) SlicesCreatesPostExecute(r ApiSlicesCreatesPostRequest) (*Slivers, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Slivers
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Slivers
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SlicesAPIService.SlicesCreatesPost")
@@ -376,8 +375,8 @@ func (a *SlicesAPIService) SlicesCreatesPostExecute(r ApiSlicesCreatesPostReques
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -387,8 +386,8 @@ func (a *SlicesAPIService) SlicesCreatesPostExecute(r ApiSlicesCreatesPostReques
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -398,8 +397,8 @@ func (a *SlicesAPIService) SlicesCreatesPostExecute(r ApiSlicesCreatesPostReques
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -409,8 +408,8 @@ func (a *SlicesAPIService) SlicesCreatesPostExecute(r ApiSlicesCreatesPostReques
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -420,8 +419,8 @@ func (a *SlicesAPIService) SlicesCreatesPostExecute(r ApiSlicesCreatesPostReques
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -439,7 +438,7 @@ func (a *SlicesAPIService) SlicesCreatesPostExecute(r ApiSlicesCreatesPostReques
 }
 
 type ApiSlicesDeleteDeleteRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SlicesAPIService
 }
 
@@ -452,25 +451,25 @@ SlicesDeleteDelete Delete all slices for a User within a project.
 
 Delete all slices for a User within a project. User identity email and project id is available in the bearer token.
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiSlicesDeleteDeleteRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiSlicesDeleteDeleteRequest
 */
 func (a *SlicesAPIService) SlicesDeleteDelete(ctx context.Context) ApiSlicesDeleteDeleteRequest {
 	return ApiSlicesDeleteDeleteRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Status200OkNoContent
+//
+//	@return Status200OkNoContent
 func (a *SlicesAPIService) SlicesDeleteDeleteExecute(r ApiSlicesDeleteDeleteRequest) (*Status200OkNoContent, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Status200OkNoContent
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Status200OkNoContent
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SlicesAPIService.SlicesDeleteDelete")
@@ -530,8 +529,8 @@ func (a *SlicesAPIService) SlicesDeleteDeleteExecute(r ApiSlicesDeleteDeleteRequ
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -541,8 +540,8 @@ func (a *SlicesAPIService) SlicesDeleteDeleteExecute(r ApiSlicesDeleteDeleteRequ
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -552,8 +551,8 @@ func (a *SlicesAPIService) SlicesDeleteDeleteExecute(r ApiSlicesDeleteDeleteRequ
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -563,8 +562,8 @@ func (a *SlicesAPIService) SlicesDeleteDeleteExecute(r ApiSlicesDeleteDeleteRequ
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -574,8 +573,8 @@ func (a *SlicesAPIService) SlicesDeleteDeleteExecute(r ApiSlicesDeleteDeleteRequ
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -593,9 +592,9 @@ func (a *SlicesAPIService) SlicesDeleteDeleteExecute(r ApiSlicesDeleteDeleteRequ
 }
 
 type ApiSlicesDeleteSliceIdDeleteRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SlicesAPIService
-	sliceId string
+	sliceId    string
 }
 
 func (r ApiSlicesDeleteSliceIdDeleteRequest) Execute() (*Status200OkNoContent, *http.Response, error) {
@@ -607,27 +606,27 @@ SlicesDeleteSliceIdDelete Delete slice.
 
 Request to delete slice. On success, resources associated with slice or sliver are stopped if necessary, de-provisioned and un-allocated at the respective sites.
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sliceId Slice identified by universally unique identifier
- @return ApiSlicesDeleteSliceIdDeleteRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param sliceId Slice identified by universally unique identifier
+	@return ApiSlicesDeleteSliceIdDeleteRequest
 */
 func (a *SlicesAPIService) SlicesDeleteSliceIdDelete(ctx context.Context, sliceId string) ApiSlicesDeleteSliceIdDeleteRequest {
 	return ApiSlicesDeleteSliceIdDeleteRequest{
 		ApiService: a,
-		ctx: ctx,
-		sliceId: sliceId,
+		ctx:        ctx,
+		sliceId:    sliceId,
 	}
 }
 
 // Execute executes the request
-//  @return Status200OkNoContent
+//
+//	@return Status200OkNoContent
 func (a *SlicesAPIService) SlicesDeleteSliceIdDeleteExecute(r ApiSlicesDeleteSliceIdDeleteRequest) (*Status200OkNoContent, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Status200OkNoContent
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Status200OkNoContent
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SlicesAPIService.SlicesDeleteSliceIdDelete")
@@ -688,8 +687,8 @@ func (a *SlicesAPIService) SlicesDeleteSliceIdDeleteExecute(r ApiSlicesDeleteSli
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -699,8 +698,8 @@ func (a *SlicesAPIService) SlicesDeleteSliceIdDeleteExecute(r ApiSlicesDeleteSli
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -710,8 +709,8 @@ func (a *SlicesAPIService) SlicesDeleteSliceIdDeleteExecute(r ApiSlicesDeleteSli
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -721,8 +720,8 @@ func (a *SlicesAPIService) SlicesDeleteSliceIdDeleteExecute(r ApiSlicesDeleteSli
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -732,8 +731,8 @@ func (a *SlicesAPIService) SlicesDeleteSliceIdDeleteExecute(r ApiSlicesDeleteSli
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -751,15 +750,15 @@ func (a *SlicesAPIService) SlicesDeleteSliceIdDeleteExecute(r ApiSlicesDeleteSli
 }
 
 type ApiSlicesGetRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SlicesAPIService
-	name *string
-	search *string
+	name       *string
+	search     *string
 	exactMatch *bool
-	asSelf *bool
-	states *[]string
-	limit *int32
-	offset *int32
+	asSelf     *bool
+	states     *[]string
+	limit      *int32
+	offset     *int32
 }
 
 // Search for Slices with the name
@@ -813,24 +812,25 @@ SlicesGet Retrieve a listing of user slices
 
 Retrieve a listing of user slices. It returns list of all slices belonging to all members in a project when 'as_self' is False otherwise returns only the all user's slices in a project.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiSlicesGetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiSlicesGetRequest
 */
 func (a *SlicesAPIService) SlicesGet(ctx context.Context) ApiSlicesGetRequest {
 	return ApiSlicesGetRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Slices
+//
+//	@return Slices
 func (a *SlicesAPIService) SlicesGetExecute(r ApiSlicesGetRequest) (*Slices, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Slices
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Slices
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SlicesAPIService.SlicesGet")
@@ -931,8 +931,8 @@ func (a *SlicesAPIService) SlicesGetExecute(r ApiSlicesGetRequest) (*Slices, *ht
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -942,8 +942,8 @@ func (a *SlicesAPIService) SlicesGetExecute(r ApiSlicesGetRequest) (*Slices, *ht
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -953,8 +953,8 @@ func (a *SlicesAPIService) SlicesGetExecute(r ApiSlicesGetRequest) (*Slices, *ht
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -964,8 +964,8 @@ func (a *SlicesAPIService) SlicesGetExecute(r ApiSlicesGetRequest) (*Slices, *ht
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -975,8 +975,8 @@ func (a *SlicesAPIService) SlicesGetExecute(r ApiSlicesGetRequest) (*Slices, *ht
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -994,9 +994,9 @@ func (a *SlicesAPIService) SlicesGetExecute(r ApiSlicesGetRequest) (*Slices, *ht
 }
 
 type ApiSlicesModifySliceIdAcceptPostRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SlicesAPIService
-	sliceId string
+	sliceId    string
 }
 
 func (r ApiSlicesModifySliceIdAcceptPostRequest) Execute() (*SliceDetails, *http.Response, error) {
@@ -1006,29 +1006,29 @@ func (r ApiSlicesModifySliceIdAcceptPostRequest) Execute() (*SliceDetails, *http
 /*
 SlicesModifySliceIdAcceptPost Accept the last modify an existing slice
 
-Accept the last modify and prune any failed resources from the Slice. Also return the accepted slice model back to the user. 
+Accept the last modify and prune any failed resources from the Slice. Also return the accepted slice model back to the user.
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sliceId Slice identified by universally unique identifier
- @return ApiSlicesModifySliceIdAcceptPostRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param sliceId Slice identified by universally unique identifier
+	@return ApiSlicesModifySliceIdAcceptPostRequest
 */
 func (a *SlicesAPIService) SlicesModifySliceIdAcceptPost(ctx context.Context, sliceId string) ApiSlicesModifySliceIdAcceptPostRequest {
 	return ApiSlicesModifySliceIdAcceptPostRequest{
 		ApiService: a,
-		ctx: ctx,
-		sliceId: sliceId,
+		ctx:        ctx,
+		sliceId:    sliceId,
 	}
 }
 
 // Execute executes the request
-//  @return SliceDetails
+//
+//	@return SliceDetails
 func (a *SlicesAPIService) SlicesModifySliceIdAcceptPostExecute(r ApiSlicesModifySliceIdAcceptPostRequest) (*SliceDetails, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SliceDetails
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SliceDetails
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SlicesAPIService.SlicesModifySliceIdAcceptPost")
@@ -1089,8 +1089,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdAcceptPostExecute(r ApiSlicesModif
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1100,8 +1100,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdAcceptPostExecute(r ApiSlicesModif
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1111,8 +1111,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdAcceptPostExecute(r ApiSlicesModif
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1122,8 +1122,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdAcceptPostExecute(r ApiSlicesModif
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -1133,8 +1133,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdAcceptPostExecute(r ApiSlicesModif
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1152,10 +1152,10 @@ func (a *SlicesAPIService) SlicesModifySliceIdAcceptPostExecute(r ApiSlicesModif
 }
 
 type ApiSlicesModifySliceIdPutRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SlicesAPIService
-	sliceId string
-	body *string
+	sliceId    string
+	body       *string
 }
 
 // Modify a Slice
@@ -1171,29 +1171,29 @@ func (r ApiSlicesModifySliceIdPutRequest) Execute() (*Slivers, *http.Response, e
 /*
 SlicesModifySliceIdPut Modify an existing slice
 
-Request to modify an existing slice as described in the request. Request would be a graph ML describing the experiment topolgy expected after a modify. The supported modify actions include adding or removing nodes, components, network services or interfaces of the slice. On success, one or more slivers are allocated, containing resources satisfying the request, and assigned to the given slice. This API returns list and description of the resources reserved for the slice in the form of Graph ML. Orchestrator would also trigger provisioning of these resources asynchronously on the appropriate sites either now or in the future as requested. Experimenter can invoke get slice API to get the latest state of the requested resources. 
+Request to modify an existing slice as described in the request. Request would be a graph ML describing the experiment topolgy expected after a modify. The supported modify actions include adding or removing nodes, components, network services or interfaces of the slice. On success, one or more slivers are allocated, containing resources satisfying the request, and assigned to the given slice. This API returns list and description of the resources reserved for the slice in the form of Graph ML. Orchestrator would also trigger provisioning of these resources asynchronously on the appropriate sites either now or in the future as requested. Experimenter can invoke get slice API to get the latest state of the requested resources.
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sliceId Slice identified by universally unique identifier
- @return ApiSlicesModifySliceIdPutRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param sliceId Slice identified by universally unique identifier
+	@return ApiSlicesModifySliceIdPutRequest
 */
 func (a *SlicesAPIService) SlicesModifySliceIdPut(ctx context.Context, sliceId string) ApiSlicesModifySliceIdPutRequest {
 	return ApiSlicesModifySliceIdPutRequest{
 		ApiService: a,
-		ctx: ctx,
-		sliceId: sliceId,
+		ctx:        ctx,
+		sliceId:    sliceId,
 	}
 }
 
 // Execute executes the request
-//  @return Slivers
+//
+//	@return Slivers
 func (a *SlicesAPIService) SlicesModifySliceIdPutExecute(r ApiSlicesModifySliceIdPutRequest) (*Slivers, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Slivers
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Slivers
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SlicesAPIService.SlicesModifySliceIdPut")
@@ -1259,8 +1259,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdPutExecute(r ApiSlicesModifySliceI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1270,8 +1270,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdPutExecute(r ApiSlicesModifySliceI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1281,8 +1281,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdPutExecute(r ApiSlicesModifySliceI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1292,8 +1292,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdPutExecute(r ApiSlicesModifySliceI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -1303,8 +1303,8 @@ func (a *SlicesAPIService) SlicesModifySliceIdPutExecute(r ApiSlicesModifySliceI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1322,9 +1322,9 @@ func (a *SlicesAPIService) SlicesModifySliceIdPutExecute(r ApiSlicesModifySliceI
 }
 
 type ApiSlicesRenewSliceIdPostRequest struct {
-	ctx context.Context
-	ApiService *SlicesAPIService
-	sliceId string
+	ctx          context.Context
+	ApiService   *SlicesAPIService
+	sliceId      string
 	leaseEndTime *string
 }
 
@@ -1343,27 +1343,27 @@ SlicesRenewSliceIdPost Renew slice
 
 Request to extend slice be renewed with their expiration extended. If possible, the orchestrator should extend the slivers to the requested expiration time, or to a sooner time if policy limits apply.
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sliceId Slice identified by universally unique identifier
- @return ApiSlicesRenewSliceIdPostRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param sliceId Slice identified by universally unique identifier
+	@return ApiSlicesRenewSliceIdPostRequest
 */
 func (a *SlicesAPIService) SlicesRenewSliceIdPost(ctx context.Context, sliceId string) ApiSlicesRenewSliceIdPostRequest {
 	return ApiSlicesRenewSliceIdPostRequest{
 		ApiService: a,
-		ctx: ctx,
-		sliceId: sliceId,
+		ctx:        ctx,
+		sliceId:    sliceId,
 	}
 }
 
 // Execute executes the request
-//  @return Status200OkNoContent
+//
+//	@return Status200OkNoContent
 func (a *SlicesAPIService) SlicesRenewSliceIdPostExecute(r ApiSlicesRenewSliceIdPostRequest) (*Status200OkNoContent, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Status200OkNoContent
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Status200OkNoContent
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SlicesAPIService.SlicesRenewSliceIdPost")
@@ -1428,8 +1428,8 @@ func (a *SlicesAPIService) SlicesRenewSliceIdPostExecute(r ApiSlicesRenewSliceId
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1439,8 +1439,8 @@ func (a *SlicesAPIService) SlicesRenewSliceIdPostExecute(r ApiSlicesRenewSliceId
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1450,8 +1450,8 @@ func (a *SlicesAPIService) SlicesRenewSliceIdPostExecute(r ApiSlicesRenewSliceId
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1461,8 +1461,8 @@ func (a *SlicesAPIService) SlicesRenewSliceIdPostExecute(r ApiSlicesRenewSliceId
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -1472,8 +1472,8 @@ func (a *SlicesAPIService) SlicesRenewSliceIdPostExecute(r ApiSlicesRenewSliceId
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1491,11 +1491,11 @@ func (a *SlicesAPIService) SlicesRenewSliceIdPostExecute(r ApiSlicesRenewSliceId
 }
 
 type ApiSlicesSliceIdGetRequest struct {
-	ctx context.Context
-	ApiService *SlicesAPIService
-	sliceId string
+	ctx         context.Context
+	ApiService  *SlicesAPIService
+	sliceId     string
 	graphFormat *string
-	asSelf *bool
+	asSelf      *bool
 }
 
 // graph format
@@ -1519,26 +1519,27 @@ SlicesSliceIdGet slice properties
 
 Retrieve Slice properties
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sliceId Slice identified by universally unique identifier
- @return ApiSlicesSliceIdGetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param sliceId Slice identified by universally unique identifier
+	@return ApiSlicesSliceIdGetRequest
 */
 func (a *SlicesAPIService) SlicesSliceIdGet(ctx context.Context, sliceId string) ApiSlicesSliceIdGetRequest {
 	return ApiSlicesSliceIdGetRequest{
 		ApiService: a,
-		ctx: ctx,
-		sliceId: sliceId,
+		ctx:        ctx,
+		sliceId:    sliceId,
 	}
 }
 
 // Execute executes the request
-//  @return SliceDetails
+//
+//	@return SliceDetails
 func (a *SlicesAPIService) SlicesSliceIdGetExecute(r ApiSlicesSliceIdGetRequest) (*SliceDetails, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SliceDetails
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SliceDetails
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SlicesAPIService.SlicesSliceIdGet")
@@ -1609,8 +1610,8 @@ func (a *SlicesAPIService) SlicesSliceIdGetExecute(r ApiSlicesSliceIdGetRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1620,8 +1621,8 @@ func (a *SlicesAPIService) SlicesSliceIdGetExecute(r ApiSlicesSliceIdGetRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1631,8 +1632,8 @@ func (a *SlicesAPIService) SlicesSliceIdGetExecute(r ApiSlicesSliceIdGetRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1642,8 +1643,8 @@ func (a *SlicesAPIService) SlicesSliceIdGetExecute(r ApiSlicesSliceIdGetRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -1653,8 +1654,8 @@ func (a *SlicesAPIService) SlicesSliceIdGetExecute(r ApiSlicesSliceIdGetRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

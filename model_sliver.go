@@ -12,8 +12,8 @@ Contact: kthare10@unc.edu
 package openapi
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -22,19 +22,19 @@ var _ MappedNullable = &Sliver{}
 
 // Sliver struct for Sliver
 type Sliver struct {
-	Notice *string `json:"notice,omitempty"`
-	SliverType *string `json:"sliver_type,omitempty"`
-	Sliver map[string]interface{} `json:"sliver,omitempty"`
-	LeaseStartTime *string `json:"lease_start_time,omitempty"`
-	LeaseEndTime *string `json:"lease_end_time,omitempty"`
-	State *string `json:"state,omitempty"`
-	PendingState *string `json:"pending_state,omitempty"`
-	JoinState *string `json:"join_state,omitempty"`
-	GraphNodeId string `json:"graph_node_id"`
-	SliceId string `json:"slice_id"`
-	SliverId string `json:"sliver_id"`
-	OwnerUserId *string `json:"owner_user_id,omitempty"`
-	OwnerEmail *string `json:"owner_email,omitempty"`
+	Notice         *string                `json:"notice,omitempty"`
+	SliverType     *string                `json:"sliver_type,omitempty"`
+	Sliver         map[string]interface{} `json:"sliver,omitempty"`
+	LeaseStartTime *string                `json:"lease_start_time,omitempty"`
+	LeaseEndTime   *string                `json:"lease_end_time,omitempty"`
+	State          *string                `json:"state,omitempty"`
+	PendingState   *string                `json:"pending_state,omitempty"`
+	JoinState      *string                `json:"join_state,omitempty"`
+	GraphNodeId    string                 `json:"graph_node_id"`
+	SliceId        string                 `json:"slice_id"`
+	SliverId       string                 `json:"sliver_id"`
+	OwnerUserId    *string                `json:"owner_user_id,omitempty"`
+	OwnerEmail     *string                `json:"owner_email,omitempty"`
 }
 
 type _Sliver Sliver
@@ -452,7 +452,7 @@ func (o *Sliver) SetOwnerEmail(v string) {
 }
 
 func (o Sliver) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -512,10 +512,10 @@ func (o *Sliver) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -571,5 +571,3 @@ func (v *NullableSliver) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

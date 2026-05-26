@@ -12,8 +12,8 @@ Contact: kthare10@unc.edu
 package openapi
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -22,17 +22,17 @@ var _ MappedNullable = &Slice{}
 
 // Slice struct for Slice
 type Slice struct {
-	Model *string `json:"model,omitempty"`
+	Model          *string `json:"model,omitempty"`
 	LeaseStartTime *string `json:"lease_start_time,omitempty"`
-	LeaseEndTime *string `json:"lease_end_time,omitempty"`
-	State *string `json:"state,omitempty"`
-	ProjectId *string `json:"project_id,omitempty"`
-	ProjectName *string `json:"project_name,omitempty"`
-	GraphId string `json:"graph_id"`
-	Name string `json:"name"`
-	SliceId string `json:"slice_id"`
-	OwnerUserId *string `json:"owner_user_id,omitempty"`
-	OwnerEmail *string `json:"owner_email,omitempty"`
+	LeaseEndTime   *string `json:"lease_end_time,omitempty"`
+	State          *string `json:"state,omitempty"`
+	ProjectId      *string `json:"project_id,omitempty"`
+	ProjectName    *string `json:"project_name,omitempty"`
+	GraphId        string  `json:"graph_id"`
+	Name           string  `json:"name"`
+	SliceId        string  `json:"slice_id"`
+	OwnerUserId    *string `json:"owner_user_id,omitempty"`
+	OwnerEmail     *string `json:"owner_email,omitempty"`
 }
 
 type _Slice Slice
@@ -386,7 +386,7 @@ func (o *Slice) SetOwnerEmail(v string) {
 }
 
 func (o Slice) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -440,10 +440,10 @@ func (o *Slice) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -499,5 +499,3 @@ func (v *NullableSlice) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

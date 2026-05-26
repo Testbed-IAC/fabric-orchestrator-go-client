@@ -21,9 +21,9 @@ var _ MappedNullable = &Status500InternalServerError{}
 // Status500InternalServerError struct for Status500InternalServerError
 type Status500InternalServerError struct {
 	Errors []Status500InternalServerErrorErrors `json:"errors,omitempty"`
-	Type *string `json:"type,omitempty"`
-	Size *int32 `json:"size,omitempty"`
-	Status *int32 `json:"status,omitempty"`
+	Type   *string                              `json:"type,omitempty"`
+	Size   *int32                               `json:"size,omitempty"`
+	Status *int32                               `json:"status,omitempty"`
 }
 
 // NewStatus500InternalServerError instantiates a new Status500InternalServerError object
@@ -184,7 +184,7 @@ func (o *Status500InternalServerError) SetStatus(v int32) {
 }
 
 func (o Status500InternalServerError) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -243,5 +243,3 @@ func (v *NullableStatus500InternalServerError) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

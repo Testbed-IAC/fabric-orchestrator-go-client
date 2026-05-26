@@ -21,9 +21,9 @@ var _ MappedNullable = &Status404NotFound{}
 // Status404NotFound struct for Status404NotFound
 type Status404NotFound struct {
 	Errors []Status404NotFoundErrors `json:"errors,omitempty"`
-	Type *string `json:"type,omitempty"`
-	Size *int32 `json:"size,omitempty"`
-	Status *int32 `json:"status,omitempty"`
+	Type   *string                   `json:"type,omitempty"`
+	Size   *int32                    `json:"size,omitempty"`
+	Status *int32                    `json:"status,omitempty"`
 }
 
 // NewStatus404NotFound instantiates a new Status404NotFound object
@@ -184,7 +184,7 @@ func (o *Status404NotFound) SetStatus(v int32) {
 }
 
 func (o Status404NotFound) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -243,5 +243,3 @@ func (v *NullableStatus404NotFound) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

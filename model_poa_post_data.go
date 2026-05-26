@@ -21,9 +21,9 @@ var _ MappedNullable = &PoaPostData{}
 // PoaPostData struct for PoaPostData
 type PoaPostData struct {
 	VcpuCpuMap []PoaPostDataVcpuCpuMap `json:"vcpu_cpu_map,omitempty"`
-	NodeSet []string `json:"node_set,omitempty"`
-	Bdf []string `json:"bdf,omitempty"`
-	Keys []PoaPostDataKeys `json:"keys,omitempty"`
+	NodeSet    []string                `json:"node_set,omitempty"`
+	Bdf        []string                `json:"bdf,omitempty"`
+	Keys       []PoaPostDataKeys       `json:"keys,omitempty"`
 }
 
 // NewPoaPostData instantiates a new PoaPostData object
@@ -172,7 +172,7 @@ func (o *PoaPostData) SetKeys(v []PoaPostDataKeys) {
 }
 
 func (o PoaPostData) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -231,5 +231,3 @@ func (v *NullablePoaPostData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -20,13 +20,13 @@ var _ MappedNullable = &PoaData{}
 
 // PoaData struct for PoaData
 type PoaData struct {
-	Operation *string `json:"operation,omitempty"`
-	PoaId *string `json:"poa_id,omitempty"`
-	State *string `json:"state,omitempty"`
-	SliverId *string `json:"sliver_id,omitempty"`
-	SliceId *string `json:"slice_id,omitempty"`
-	Error *string `json:"error,omitempty"`
-	Info map[string]interface{} `json:"info,omitempty"`
+	Operation *string                `json:"operation,omitempty"`
+	PoaId     *string                `json:"poa_id,omitempty"`
+	State     *string                `json:"state,omitempty"`
+	SliverId  *string                `json:"sliver_id,omitempty"`
+	SliceId   *string                `json:"slice_id,omitempty"`
+	Error     *string                `json:"error,omitempty"`
+	Info      map[string]interface{} `json:"info,omitempty"`
 }
 
 // NewPoaData instantiates a new PoaData object
@@ -271,7 +271,7 @@ func (o *PoaData) SetInfo(v map[string]interface{}) {
 }
 
 func (o PoaData) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -339,5 +339,3 @@ func (v *NullablePoaData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

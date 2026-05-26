@@ -22,9 +22,9 @@ var _ MappedNullable = &Status400BadRequestErrors{}
 type Status400BadRequestErrors struct {
 	Message *string `json:"message,omitempty"`
 	Details *string `json:"details,omitempty"`
-	Type *string `json:"type,omitempty"`
-	Size *int32 `json:"size,omitempty"`
-	Status *int32 `json:"status,omitempty"`
+	Type    *string `json:"type,omitempty"`
+	Size    *int32  `json:"size,omitempty"`
+	Status  *int32  `json:"status,omitempty"`
 }
 
 // NewStatus400BadRequestErrors instantiates a new Status400BadRequestErrors object
@@ -221,7 +221,7 @@ func (o *Status400BadRequestErrors) SetStatus(v int32) {
 }
 
 func (o Status400BadRequestErrors) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -283,5 +283,3 @@ func (v *NullableStatus400BadRequestErrors) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

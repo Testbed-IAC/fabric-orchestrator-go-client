@@ -19,12 +19,11 @@ import (
 	"net/url"
 )
 
-
 // VersionAPIService VersionAPI service
 type VersionAPIService service
 
 type ApiVersionGetRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *VersionAPIService
 }
 
@@ -37,24 +36,25 @@ VersionGet Version
 
 Version
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiVersionGetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiVersionGetRequest
 */
 func (a *VersionAPIService) VersionGet(ctx context.Context) ApiVersionGetRequest {
 	return ApiVersionGetRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Version
+//
+//	@return Version
 func (a *VersionAPIService) VersionGetExecute(r ApiVersionGetRequest) (*Version, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Version
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Version
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VersionAPIService.VersionGet")
@@ -114,8 +114,8 @@ func (a *VersionAPIService) VersionGetExecute(r ApiVersionGetRequest) (*Version,
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

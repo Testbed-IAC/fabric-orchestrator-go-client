@@ -17,19 +17,18 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // PoasAPIService PoasAPI service
 type PoasAPIService service
 
 type ApiPoasCreateSliverIdPostRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *PoasAPIService
-	sliverId string
-	poaPost *PoaPost
+	sliverId   string
+	poaPost    *PoaPost
 }
 
 // Perform Operation Action
@@ -45,29 +44,29 @@ func (r ApiPoasCreateSliverIdPostRequest) Execute() (*Poa, *http.Response, error
 /*
 PoasCreateSliverIdPost Perform an operational action on a sliver.
 
-Request to perform an operation action on a sliver. Supported actions include - reboot a VM sliver, get cpu info, get numa info, pin vCPUs, pin memory to a numa node etc, add/remove ssh keys.  
+Request to perform an operation action on a sliver. Supported actions include - reboot a VM sliver, get cpu info, get numa info, pin vCPUs, pin memory to a numa node etc, add/remove ssh keys.
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sliverId Sliver identified by universally unique identifier
- @return ApiPoasCreateSliverIdPostRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param sliverId Sliver identified by universally unique identifier
+	@return ApiPoasCreateSliverIdPostRequest
 */
 func (a *PoasAPIService) PoasCreateSliverIdPost(ctx context.Context, sliverId string) ApiPoasCreateSliverIdPostRequest {
 	return ApiPoasCreateSliverIdPostRequest{
 		ApiService: a,
-		ctx: ctx,
-		sliverId: sliverId,
+		ctx:        ctx,
+		sliverId:   sliverId,
 	}
 }
 
 // Execute executes the request
-//  @return Poa
+//
+//	@return Poa
 func (a *PoasAPIService) PoasCreateSliverIdPostExecute(r ApiPoasCreateSliverIdPostRequest) (*Poa, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Poa
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Poa
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PoasAPIService.PoasCreateSliverIdPost")
@@ -133,8 +132,8 @@ func (a *PoasAPIService) PoasCreateSliverIdPostExecute(r ApiPoasCreateSliverIdPo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -144,8 +143,8 @@ func (a *PoasAPIService) PoasCreateSliverIdPostExecute(r ApiPoasCreateSliverIdPo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -155,8 +154,8 @@ func (a *PoasAPIService) PoasCreateSliverIdPostExecute(r ApiPoasCreateSliverIdPo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -166,8 +165,8 @@ func (a *PoasAPIService) PoasCreateSliverIdPostExecute(r ApiPoasCreateSliverIdPo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -177,8 +176,8 @@ func (a *PoasAPIService) PoasCreateSliverIdPostExecute(r ApiPoasCreateSliverIdPo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -196,12 +195,12 @@ func (a *PoasAPIService) PoasCreateSliverIdPostExecute(r ApiPoasCreateSliverIdPo
 }
 
 type ApiPoasGetRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *PoasAPIService
-	sliverId *string
-	states *[]string
-	limit *int32
-	offset *int32
+	sliverId   *string
+	states     *[]string
+	limit      *int32
+	offset     *int32
 }
 
 // Search for POAs for a sliver
@@ -235,27 +234,27 @@ func (r ApiPoasGetRequest) Execute() (*Poa, *http.Response, error) {
 /*
 PoasGet Request get the status of the POAs.
 
-Request get the status of the POAs  
+# Request get the status of the POAs
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPoasGetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiPoasGetRequest
 */
 func (a *PoasAPIService) PoasGet(ctx context.Context) ApiPoasGetRequest {
 	return ApiPoasGetRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Poa
+//
+//	@return Poa
 func (a *PoasAPIService) PoasGetExecute(r ApiPoasGetRequest) (*Poa, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Poa
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Poa
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PoasAPIService.PoasGet")
@@ -341,8 +340,8 @@ func (a *PoasAPIService) PoasGetExecute(r ApiPoasGetRequest) (*Poa, *http.Respon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -352,8 +351,8 @@ func (a *PoasAPIService) PoasGetExecute(r ApiPoasGetRequest) (*Poa, *http.Respon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -363,8 +362,8 @@ func (a *PoasAPIService) PoasGetExecute(r ApiPoasGetRequest) (*Poa, *http.Respon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -374,8 +373,8 @@ func (a *PoasAPIService) PoasGetExecute(r ApiPoasGetRequest) (*Poa, *http.Respon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -385,8 +384,8 @@ func (a *PoasAPIService) PoasGetExecute(r ApiPoasGetRequest) (*Poa, *http.Respon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -404,9 +403,9 @@ func (a *PoasAPIService) PoasGetExecute(r ApiPoasGetRequest) (*Poa, *http.Respon
 }
 
 type ApiPoasPoaIdGetRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *PoasAPIService
-	poaId string
+	poaId      string
 }
 
 func (r ApiPoasPoaIdGetRequest) Execute() (*Poa, *http.Response, error) {
@@ -416,29 +415,29 @@ func (r ApiPoasPoaIdGetRequest) Execute() (*Poa, *http.Response, error) {
 /*
 PoasPoaIdGet Perform an operational action on a sliver.
 
-Request get the status of the POA identified by poa_id.  
+Request get the status of the POA identified by poa_id.
 
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param poaId Poa Id for the POA triggered
- @return ApiPoasPoaIdGetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param poaId Poa Id for the POA triggered
+	@return ApiPoasPoaIdGetRequest
 */
 func (a *PoasAPIService) PoasPoaIdGet(ctx context.Context, poaId string) ApiPoasPoaIdGetRequest {
 	return ApiPoasPoaIdGetRequest{
 		ApiService: a,
-		ctx: ctx,
-		poaId: poaId,
+		ctx:        ctx,
+		poaId:      poaId,
 	}
 }
 
 // Execute executes the request
-//  @return Poa
+//
+//	@return Poa
 func (a *PoasAPIService) PoasPoaIdGetExecute(r ApiPoasPoaIdGetRequest) (*Poa, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Poa
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Poa
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PoasAPIService.PoasPoaIdGet")
@@ -499,8 +498,8 @@ func (a *PoasAPIService) PoasPoaIdGetExecute(r ApiPoasPoaIdGetRequest) (*Poa, *h
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -510,8 +509,8 @@ func (a *PoasAPIService) PoasPoaIdGetExecute(r ApiPoasPoaIdGetRequest) (*Poa, *h
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -521,8 +520,8 @@ func (a *PoasAPIService) PoasPoaIdGetExecute(r ApiPoasPoaIdGetRequest) (*Poa, *h
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -532,8 +531,8 @@ func (a *PoasAPIService) PoasPoaIdGetExecute(r ApiPoasPoaIdGetRequest) (*Poa, *h
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -543,8 +542,8 @@ func (a *PoasAPIService) PoasPoaIdGetExecute(r ApiPoasPoaIdGetRequest) (*Poa, *h
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

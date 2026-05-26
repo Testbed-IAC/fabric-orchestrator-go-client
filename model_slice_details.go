@@ -20,10 +20,10 @@ var _ MappedNullable = &SliceDetails{}
 
 // SliceDetails struct for SliceDetails
 type SliceDetails struct {
-	Size *int32 `json:"size,omitempty"`
-	Status *int32 `json:"status,omitempty"`
-	Type *string `json:"type,omitempty"`
-	Data []Slice `json:"data,omitempty"`
+	Size   *int32  `json:"size,omitempty"`
+	Status *int32  `json:"status,omitempty"`
+	Type   *string `json:"type,omitempty"`
+	Data   []Slice `json:"data,omitempty"`
 }
 
 // NewSliceDetails instantiates a new SliceDetails object
@@ -180,7 +180,7 @@ func (o *SliceDetails) SetData(v []Slice) {
 }
 
 func (o SliceDetails) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -239,5 +239,3 @@ func (v *NullableSliceDetails) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -20,9 +20,9 @@ var _ MappedNullable = &Status200OkSingle{}
 
 // Status200OkSingle struct for Status200OkSingle
 type Status200OkSingle struct {
-	Size *int32 `json:"size,omitempty"`
-	Status *int32 `json:"status,omitempty"`
-	Type *string `json:"type,omitempty"`
+	Size   *int32  `json:"size,omitempty"`
+	Status *int32  `json:"status,omitempty"`
+	Type   *string `json:"type,omitempty"`
 }
 
 // NewStatus200OkSingle instantiates a new Status200OkSingle object
@@ -147,7 +147,7 @@ func (o *Status200OkSingle) SetType(v string) {
 }
 
 func (o Status200OkSingle) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -203,5 +203,3 @@ func (v *NullableStatus200OkSingle) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

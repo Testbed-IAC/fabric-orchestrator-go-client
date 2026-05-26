@@ -20,10 +20,10 @@ var _ MappedNullable = &Resources{}
 
 // Resources struct for Resources
 type Resources struct {
-	Size *int32 `json:"size,omitempty"`
-	Status *int32 `json:"status,omitempty"`
-	Type *string `json:"type,omitempty"`
-	Data []Resource `json:"data,omitempty"`
+	Size   *int32     `json:"size,omitempty"`
+	Status *int32     `json:"status,omitempty"`
+	Type   *string    `json:"type,omitempty"`
+	Data   []Resource `json:"data,omitempty"`
 }
 
 // NewResources instantiates a new Resources object
@@ -180,7 +180,7 @@ func (o *Resources) SetData(v []Resource) {
 }
 
 func (o Resources) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -239,5 +239,3 @@ func (v *NullableResources) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

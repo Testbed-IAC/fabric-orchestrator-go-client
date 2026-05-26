@@ -21,9 +21,9 @@ var _ MappedNullable = &Status401Unauthorized{}
 // Status401Unauthorized struct for Status401Unauthorized
 type Status401Unauthorized struct {
 	Errors []Status401UnauthorizedErrors `json:"errors,omitempty"`
-	Type *string `json:"type,omitempty"`
-	Size *int32 `json:"size,omitempty"`
-	Status *int32 `json:"status,omitempty"`
+	Type   *string                       `json:"type,omitempty"`
+	Size   *int32                        `json:"size,omitempty"`
+	Status *int32                        `json:"status,omitempty"`
 }
 
 // NewStatus401Unauthorized instantiates a new Status401Unauthorized object
@@ -184,7 +184,7 @@ func (o *Status401Unauthorized) SetStatus(v int32) {
 }
 
 func (o Status401Unauthorized) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -243,5 +243,3 @@ func (v *NullableStatus401Unauthorized) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

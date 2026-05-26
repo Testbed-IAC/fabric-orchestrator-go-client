@@ -1,4 +1,4 @@
-module github.com/CSC478-WCU/fabric-orchestrator-go-client
+module github.com/Testbed-IAC/fabric-orchestrator-go-client
 
 go 1.18
 

@@ -11,10 +11,10 @@ package openapi
 
 import (
 	"context"
+	openapiclient "github.com/Testbed-IAC/fabric-orchestrator-go-client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/CSC478-WCU/fabric-orchestrator-go-client"
 )
 
 func Test_openapi_SlicesAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_openapi_SlicesAPIService(t *testing.T) {
 
 	t.Run("Test SlicesAPIService SlicesCreatePost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.SlicesAPI.SlicesCreatePost(context.Background()).Execute()
 
@@ -36,7 +36,7 @@ func Test_openapi_SlicesAPIService(t *testing.T) {
 
 	t.Run("Test SlicesAPIService SlicesCreatesPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.SlicesAPI.SlicesCreatesPost(context.Background()).Execute()
 
@@ -48,7 +48,7 @@ func Test_openapi_SlicesAPIService(t *testing.T) {
 
 	t.Run("Test SlicesAPIService SlicesDeleteDelete", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.SlicesAPI.SlicesDeleteDelete(context.Background()).Execute()
 
@@ -60,7 +60,7 @@ func Test_openapi_SlicesAPIService(t *testing.T) {
 
 	t.Run("Test SlicesAPIService SlicesDeleteSliceIdDelete", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		var sliceId string
 
@@ -74,7 +74,7 @@ func Test_openapi_SlicesAPIService(t *testing.T) {
 
 	t.Run("Test SlicesAPIService SlicesGet", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.SlicesAPI.SlicesGet(context.Background()).Execute()
 
@@ -86,7 +86,7 @@ func Test_openapi_SlicesAPIService(t *testing.T) {
 
 	t.Run("Test SlicesAPIService SlicesModifySliceIdAcceptPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		var sliceId string
 
@@ -100,7 +100,7 @@ func Test_openapi_SlicesAPIService(t *testing.T) {
 
 	t.Run("Test SlicesAPIService SlicesModifySliceIdPut", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		var sliceId string
 
@@ -114,7 +114,7 @@ func Test_openapi_SlicesAPIService(t *testing.T) {
 
 	t.Run("Test SlicesAPIService SlicesRenewSliceIdPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		var sliceId string
 
@@ -128,7 +128,7 @@ func Test_openapi_SlicesAPIService(t *testing.T) {
 
 	t.Run("Test SlicesAPIService SlicesSliceIdGet", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		var sliceId string
 

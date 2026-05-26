@@ -20,15 +20,14 @@ import (
 	"strings"
 )
 
-
 // SliversAPIService SliversAPI service
 type SliversAPIService service
 
 type ApiSliversGetRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SliversAPIService
-	sliceId *string
-	asSelf *bool
+	sliceId    *string
+	asSelf     *bool
 }
 
 // Slice identifier as UUID
@@ -52,24 +51,25 @@ SliversGet Retrieve a listing of user slivers
 
 Retrieve a listing of user slivers
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiSliversGetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiSliversGetRequest
 */
 func (a *SliversAPIService) SliversGet(ctx context.Context) ApiSliversGetRequest {
 	return ApiSliversGetRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Slivers
+//
+//	@return Slivers
 func (a *SliversAPIService) SliversGetExecute(r ApiSliversGetRequest) (*Slivers, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Slivers
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Slivers
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SliversAPIService.SliversGet")
@@ -139,8 +139,8 @@ func (a *SliversAPIService) SliversGetExecute(r ApiSliversGetRequest) (*Slivers,
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -150,8 +150,8 @@ func (a *SliversAPIService) SliversGetExecute(r ApiSliversGetRequest) (*Slivers,
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -161,8 +161,8 @@ func (a *SliversAPIService) SliversGetExecute(r ApiSliversGetRequest) (*Slivers,
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -172,8 +172,8 @@ func (a *SliversAPIService) SliversGetExecute(r ApiSliversGetRequest) (*Slivers,
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -183,8 +183,8 @@ func (a *SliversAPIService) SliversGetExecute(r ApiSliversGetRequest) (*Slivers,
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -202,11 +202,11 @@ func (a *SliversAPIService) SliversGetExecute(r ApiSliversGetRequest) (*Slivers,
 }
 
 type ApiSliversSliverIdGetRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SliversAPIService
-	sliceId *string
-	sliverId string
-	asSelf *bool
+	sliceId    *string
+	sliverId   string
+	asSelf     *bool
 }
 
 // Slice identified by universally unique identifier
@@ -230,26 +230,27 @@ SliversSliverIdGet slivers properties
 
 Retrieve Sliver properties
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sliverId Sliver identified by universally unique identifier
- @return ApiSliversSliverIdGetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param sliverId Sliver identified by universally unique identifier
+	@return ApiSliversSliverIdGetRequest
 */
 func (a *SliversAPIService) SliversSliverIdGet(ctx context.Context, sliverId string) ApiSliversSliverIdGetRequest {
 	return ApiSliversSliverIdGetRequest{
 		ApiService: a,
-		ctx: ctx,
-		sliverId: sliverId,
+		ctx:        ctx,
+		sliverId:   sliverId,
 	}
 }
 
 // Execute executes the request
-//  @return Slivers
+//
+//	@return Slivers
 func (a *SliversAPIService) SliversSliverIdGetExecute(r ApiSliversSliverIdGetRequest) (*Slivers, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Slivers
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Slivers
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SliversAPIService.SliversSliverIdGet")
@@ -320,8 +321,8 @@ func (a *SliversAPIService) SliversSliverIdGetExecute(r ApiSliversSliverIdGetReq
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -331,8 +332,8 @@ func (a *SliversAPIService) SliversSliverIdGetExecute(r ApiSliversSliverIdGetReq
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -342,8 +343,8 @@ func (a *SliversAPIService) SliversSliverIdGetExecute(r ApiSliversSliverIdGetReq
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -353,8 +354,8 @@ func (a *SliversAPIService) SliversSliverIdGetExecute(r ApiSliversSliverIdGetReq
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -364,8 +365,8 @@ func (a *SliversAPIService) SliversSliverIdGetExecute(r ApiSliversSliverIdGetReq
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

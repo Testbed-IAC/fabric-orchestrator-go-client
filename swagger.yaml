@@ -1669,6 +1669,8 @@ components:
           type: string
         join_state:
           type: string
+        closed_at:
+          type: string
         graph_node_id:
           type: string
         slice_id:

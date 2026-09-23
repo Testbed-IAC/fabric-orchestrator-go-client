@@ -30,6 +30,7 @@ type Sliver struct {
 	State          *string                `json:"state,omitempty"`
 	PendingState   *string                `json:"pending_state,omitempty"`
 	JoinState      *string                `json:"join_state,omitempty"`
+	ClosedAt       *string                `json:"closed_at,omitempty"`
 	GraphNodeId    string                 `json:"graph_node_id"`
 	SliceId        string                 `json:"slice_id"`
 	SliverId       string                 `json:"sliver_id"`
@@ -315,6 +316,38 @@ func (o *Sliver) SetJoinState(v string) {
 	o.JoinState = &v
 }
 
+// GetClosedAt returns the ClosedAt field value if set, zero value otherwise.
+func (o *Sliver) GetClosedAt() string {
+	if o == nil || IsNil(o.ClosedAt) {
+		var ret string
+		return ret
+	}
+	return *o.ClosedAt
+}
+
+// GetClosedAtOk returns a tuple with the ClosedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Sliver) GetClosedAtOk() (*string, bool) {
+	if o == nil || IsNil(o.ClosedAt) {
+		return nil, false
+	}
+	return o.ClosedAt, true
+}
+
+// HasClosedAt returns a boolean if a field has been set.
+func (o *Sliver) HasClosedAt() bool {
+	if o != nil && !IsNil(o.ClosedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetClosedAt gets a reference to the given string and assigns it to the ClosedAt field.
+func (o *Sliver) SetClosedAt(v string) {
+	o.ClosedAt = &v
+}
+
 // GetGraphNodeId returns the GraphNodeId field value
 func (o *Sliver) GetGraphNodeId() string {
 	if o == nil {
@@ -484,6 +517,9 @@ func (o Sliver) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.JoinState) {
 		toSerialize["join_state"] = o.JoinState
+	}
+	if !IsNil(o.ClosedAt) {
+		toSerialize["closed_at"] = o.ClosedAt
 	}
 	toSerialize["graph_node_id"] = o.GraphNodeId
 	toSerialize["slice_id"] = o.SliceId
